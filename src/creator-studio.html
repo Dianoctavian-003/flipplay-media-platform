@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Studio - FlipPlay</title>
+    <link rel="stylesheet" href="./output.css">
+    <link rel="stylesheet" href="./integration.css?v=media-edit-toast-1">
+</head>
+<body class="bg-pink-50 text-rose-950">
+    <header class="integration-header">
+        <a class="brand" href="./index.html">Flip<span>Play</span></a>
+        <nav class="integration-nav">
+            <a href="./index.html">Beranda</a>
+            <button id="studio-logout" type="button" class="integration-button integration-button-small">Keluar</button>
+        </nav>
+    </header>
+
+    <p id="studio-toast" class="integration-message studio-toast" role="status" aria-live="polite" hidden></p>
+
+    <main class="studio-layout">
+        <section class="studio-intro">
+            <p class="integration-eyebrow">Creator dashboard</p>
+            <h1>Creator Studio</h1>
+            <p>Kelola konten FlipPlay. Akses tulis tetap divalidasi oleh backend berdasarkan role creator.</p>
+        </section>
+
+        <section class="studio-panel">
+            <h2>Tambah konten</h2>
+            <p id="studio-status" class="integration-message" role="status" aria-live="polite" hidden></p>
+            <form id="media-form" class="integration-form">
+                <label>Jenis konten
+                    <select name="type" required>
+                        <option value="">Pilih jenis</option>
+                        <option value="anime">Anime</option>
+                        <option value="drakor">Drama</option>
+                        <option value="manga">Manga</option>
+                        <option value="novel">Novel</option>
+                    </select>
+                    <span class="field-error" data-error-for="type"></span>
+                </label>
+                <label>Judul
+                    <input name="title" type="text" maxlength="255" required>
+                    <span class="field-error" data-error-for="title"></span>
+                </label>
+                <label>Genre
+                    <input name="genre" type="text" maxlength="100" placeholder="Contoh: Action, Fantasy" required>
+                    <span class="field-error" data-error-for="genre"></span>
+                </label>
+                <label>Deskripsi
+                    <textarea name="description" rows="4" maxlength="5000"></textarea>
+                    <span class="field-error" data-error-for="description"></span>
+                </label>
+                <label>Cover (JPG, PNG, atau WEBP; maks. 10 MB)
+                    <input name="cover" type="file" accept="image/jpeg,image/png,image/webp">
+                    <span class="field-error" data-error-for="cover"></span>
+                </label>
+                <button type="submit" class="integration-button">Simpan konten</button>
+            </form>
+        </section>
+
+        <section class="studio-panel">
+            <div class="integration-heading">
+                <div>
+                    <h2>Konten saya</h2>
+                    <p>Pilih Edit untuk mengubah detail, cover, atau menghapus konten.</p>
+                </div>
+                <button id="refresh-media" type="button" class="integration-button integration-button-secondary">Muat ulang</button>
+            </div>
+            <p id="media-status" class="integration-message" role="status" aria-live="polite">Memuat konten...</p>
+            <div id="studio-grid" class="media-grid"></div>
+        </section>
+    </main>
+    <script type="module" src="./studio.js?v=media-edit-toast-1"></script>
+</body>
+</html>
