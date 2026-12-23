@@ -124,7 +124,9 @@ Kesalahan validasi mengembalikan HTTP 422, dan request tanpa autentikasi ke endp
 Endpoint daftar pengguna (`GET /api/users`) dan profil pengguna publik (`GET /api/users/{user}`) tidak disediakan. Profil akun yang sedang login tersedia melalui `GET /api/auth/me`. Respons katalog dan detail media publik tidak menampilkan identitas pengguna maupun daftar koleksi pengguna; endpoint koleksi hanya dapat diakses oleh pemiliknya.
 
 ## 🧪 Pengujian API dengan Postman
+
 1. Jalankan backend.
-2. Kirim `POST /api/auth/login` dengan akun demo.
-3. Salin token, lalu pilih **Authorization → Bearer Token** di Postman.
-4. Uji endpoint sesuai role akun.
+2. Buka Postman, klik **Import**, lalu pilih file [FlipPlay_API.postman_collection.json](FlipPlay_API.postman_collection.json).
+3. Jalankan request **Login** (`POST /api/auth/login`) dengan akun demo.
+4. Jika token belum tersimpan otomatis, salin token ke variabel `access_token`.
+5. Uji endpoint sesuai role akun.
